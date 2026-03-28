@@ -1,0 +1,76 @@
+\version "2.24.0"
+
+\header {
+  title = "Discharged From My Own Disaster (Funnier Edition)"
+  subtitle = "Jewel‑style arrangement"
+  composer = "Original lyrics by user"
+  tagline = ""
+}
+
+melody = \relative g' {
+  \key g \major
+  \time 4/4
+
+  % Verse 1
+  b4 b a g | a b d d |
+  b b a g | a b c b |
+  d d e d | b a g a |
+  b c b a | g g a g |
+
+  % Chorus
+  d d e d | b a g a |
+  b b a g | a b c b |
+  d d e d | b a g a |
+  b b a g | a b c b |
+
+  % Bridge
+  e e d b | c b a g |
+  b b a g | a b c b |
+  d d e d | b a g a |
+  b c b a | g g a g |
+}
+
+chords = \chordmode {
+  % Verse 1
+  g1 | c1 | d1 | g1 |
+  g1 | c1 | d1 | g1 |
+
+  % Chorus
+  c1 | g1 | d1 | g1 |
+  c1 | g1 | d1 | g1 |
+
+  % Bridge
+  em1 | c1 | g1 | d1 |
+  em1 | c1 | g1 | d1 |
+}
+
+verseLyrics = \lyricmode {
+  E -- lev -- en weeks of dump -- ster di -- ving
+  in the base -- ment of my brain.
+  Found a poc -- ket sized dis -- as -- ter
+  who said “Hey, we meet a -- gain.”
+
+  I’m dis -- charged from my own dis -- as -- ter
+  with a brain that’s still dra -- ma -- tic.
+  But at least I’ve got new co -- ping skills
+  and a vibe that’s sem -- i stat -- ic.
+}
+
+bridgeLyrics = \lyricmode {
+  I’ve got co -- ping skills and cha -- os,
+  both in -- stalled at the same time.
+  I’m a walk -- ing soft -- ware up -- date
+  with a vibe that’s bor -- der -- line.
+}
+
+\score {
+  <<
+    \new ChordNames { \chords }
+    \new Staff {
+      \new Voice = "mel" { \melody }
+    }
+    \new Lyrics \lyricsto "mel" { \verseLyrics \bridgeLyrics }
+  >>
+  \layout { }
+  \midi { \tempo 4 = 96 }
+}
